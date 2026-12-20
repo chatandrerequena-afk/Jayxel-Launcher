@@ -1,7 +1,7 @@
 # Cómo funciona Jayxel Launcher
 
 Explicación general para curiosos. **No es el código real** del launcher: los fragmentos son
-*pseudocódigo* simplificado para mostrar la idea, no se pueden compilar ni usar para rehacer el programa.
+*pseudocódigo* simplificado para mostrar la idea.
 
 ## Las piezas
 
@@ -10,76 +10,59 @@ Explicación general para curiosos. **No es el código real** del launcher: los 
 │                                                                            │
 │  Interfaz (WPF, .NET 8)   ──►  Gestor de instancias  ──►  Iniciador        │
 │   inicio, versiones,           una carpeta por            arma el comando  │
-│   mods, skins, ajustes         versión: mundos,           y abre el juego  │
-│                                mods, opciones                  │           │
-│  Detector de hardware ──► Perfil de rendimiento ───────────────┤           │
-│   CPU, RAM, GPU               RAM, Sodium, ajustes             │           │
+│   mods, skins, ajustes,        versión: mundos,           y abre el juego  │
+│   logs y Modo PC patata        mods, opciones                  │           │
+│                                                                │           │
+│  Hardware + ModChecker    ──► Perfil / Diagnóstico  ───────────┤           │
+│   CPU, RAM, GPU, .jar          ErrorDoctor sin IA              │           │
 │                                                                ▼           │
-│  Paquete MayeliX 0.1 (incluido) ──────────────►  Java / Minecraft vanilla  │
-│                                                  o  mayelix.exe (nativo)   │
+│  MayeliX 0.1 (Rust)       ──────────────►  Java / Minecraft (Offline)      │
+│                                            o  mayelix.exe (nativo)         │
 └────────────────────────────────────────────────────────────────────────────┘
          │                        │                        │
-   Mojang (juego)         Adoptium (Java)        Modrinth (mods)
+   Descargas MC            Adoptium (Java)          Modrinth (mods)
 ```
 
 ## 1. Primera vez
 
-Al abrirlo por primera vez, el asistente de bienvenida pregunta tu nombre, la versión y la RAM.
-El motor MayeliX va dentro del .exe y se prepara solo en segundo plano.
+Al abrirlo por primera vez, el asistente de bienvenida pregunta tu nombre offline (sin contraseña ni cuenta Microsoft), las versiones y la RAM.
 
 ```
 al_abrir():
     si es la primera vez -> mostrar bienvenida
-    si el paquete MayeliX incluido es nuevo -> extraerlo en segundo plano
+    si MayeliX ya viene incluido -> extraerlo en segundo plano
 ```
 
-## 2. Ajuste según tu PC
+## 2. Ajuste según tu PC y Modo PC patata
 
-El launcher mira tu procesador y tu RAM y elige un nivel (bajo, medio o alto). Con eso decide
-cuánta RAM darle al juego y qué opciones de rendimiento activar.
+El launcher detecta tu procesador, RAM y GPU y elige un perfil (*patata*, *básica*, *media* o *alta*).
+Además puedes activar el **Modo PC patata** para quitar animaciones, fondo, sombras y scroll suave del propio launcher.
 
 ```
-nivel = clasificar(procesador, ram_total)
+nivel = clasificar(procesador, ram_total, gpu)
 ram_juego = parte_segura_de(ram_libre, nivel)
-si nivel == bajo -> menos distancia de render, Sodium, sin efectos pesados
+si modo_patata -> quitar animaciones, fondo, sombras y scroll suave
 ```
 
-## 3. Jugar (Java)
+## 3. Jugar (Java — Solo modo Offline / Cracked)
 
-1. Revisa qué archivos de la versión faltan y los descarga de los servidores oficiales de Mojang.
-2. Si no tienes la versión de Java correcta, la descarga de Adoptium.
-3. Si elegiste Fabric, Forge o Quilt, lo instala en esa instancia.
-4. Arma el comando con la RAM y los ajustes de tu perfil y abre el juego.
+1. Revisa los archivos de la versión elegida.
+2. Descarga automáticamente la versión exacta de Java desde Adoptium.
+3. Si elegiste **Fabric (con mods o limpio sin mods)**, Legacy Fabric, Forge, NeoForge o Quilt, lo instala en esa instancia.
+4. Inicia el juego en **modo Offline / Cracked** (un jugador o servidores con *Offline Mode*). **No hay login Microsoft / Premium.**
 
-```
-jugar(instancia):
-    asegurar_archivos(instancia.version)
-    asegurar_java(instancia.version)
-    asegurar_cargador(instancia.cargador)
-    abrir_juego(instancia, perfil_de_rendimiento)
-```
+## 4. Jugar con MayeliX 0.1 (Rust)
 
-## 4. Jugar con MayeliX 0.1
+**MayeliX 0.1** es un motor nativo **hecho en Rust** para Minecraft 26.3. Se ejecuta como un programa independiente (`mayelix.exe`), con arranque rápido y bajo consumo de RAM. La primera vez prepara los recursos con `mayelix-prepare.exe` y JDK 25; después solo comprueba y juega.
 
-MayeliX es un motor nativo (hecho en Rust, basado en Horizon) que reemplaza al juego en Java para
-la versión 26.3. La primera vez prepara los recursos del juego a partir de los archivos oficiales;
-las siguientes veces solo comprueba y juega.
+## 5. Verificador de mods y diagnóstico sin IA
 
-```
-jugar_mayelix():
-    asegurar_motor_instalado()
-    si faltan recursos -> descargar archivos oficiales 26.3 y prepararlos
-    abrir mayelix.exe
-```
-
-## 5. Mods, modpacks y skins
-
-- **Mods y modpacks:** se buscan en Modrinth; al instalar uno, el launcher baja también sus dependencias
-  y los pone solo en la carpeta de esa instancia.
-- **Skins:** se ven en 3D y se pueden editar píxel a píxel; se guardan en tu PC.
+- **ModChecker:** inspecciona cada `.jar` (corruptos, loader, versión de Minecraft, Java mínimo, dependencias, duplicados y requisitos de RAM/GPU).
+- **ErrorDoctor:** lee `latest.log`, `crash-reports`, `hs_err_pid*.log` y códigos de salida sin IA para dar causa exacta, solución y reparación de 1 clic.
+- **Botón Logs:** acceso directo al lado de **Consola** para abrir y analizar registros al instante.
 
 ## 6. Tus datos
 
 - Todo (instancias, mundos, skins, ajustes) se guarda **en tu PC**, en el disco que elijas.
 - El launcher no tiene anuncios ni recoge datos personales.
-- Solo se conecta a internet para descargar el juego, Java, mods y para mostrar el estado de servidores.
+- Solo se conecta a internet para descargar archivos de juego, Java, mods, estado de servidores y comprobar la última versión publicada.

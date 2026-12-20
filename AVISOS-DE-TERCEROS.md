@@ -33,9 +33,12 @@ Visor de skins 3D usado en la página web. © skinview3d contributors. https://g
 ## Servicios externos que usa el launcher
 
 El launcher se conecta a estos servicios; sus contenidos son de sus dueños:
-Mojang/Microsoft (archivos del juego y cuentas), Adoptium (Java), Modrinth (mods y modpacks),
-Fabric, Quilt, Forge y Legacy Fabric (cargadores de mods), mcstatus.io (estado de servidores) y
-Minotar / mc-heads (skins).
+descargas oficiales de archivos de Minecraft, Adoptium (Java), Modrinth (mods y modpacks),
+Fabric, Legacy Fabric, Quilt, Forge y NeoForge (cargadores de mods), mcstatus.io (estado de servidores),
+GitHub Releases (última versión publicada) y Minotar / mc-heads (skins).
+
+> Nota: Jayxel Launcher **no tiene soporte para cuentas Premium de Microsoft** y funciona exclusivamente en
+> modo **Offline / Cracked (No-Premium)**. No está afiliado con Mojang AB ni Microsoft.
 
 ---
 
