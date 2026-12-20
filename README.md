@@ -80,15 +80,13 @@ Las descargas **no** están en los archivos del repositorio: están en la secci�
 ## Licencia
 
 - **Jayxel Launcher** (el programa del launcher): © 2026 Jayxel Launcher. Todos los derechos reservados.
-  Gratis para uso personal. No se permite modificarlo, copiarlo para redistribuirlo ni venderlo. Ver [LICENSE.md](LICENSE.md).
-- **MayeliX 0.1** (el motor incluido): versión modificada de [Horizon](https://github.com/horizon-rust/horizon),
+  Gratis para uso personal. No se permite modificarlo, copiarlo para redistribuirlo ni venderlo. Ver [LICENSE.md](LICENSE.md).,
   bajo **LGPL-3.0**. Ver [AVISOS-DE-TERCEROS.md](AVISOS-DE-TERCEROS.md).
 
 ## Aviso legal
 
 Jayxel Launcher **no es un producto oficial de Minecraft**. No está aprobado ni asociado con Mojang ni Microsoft.
-Minecraft es una marca de Mojang AB. Para jugar en servidores oficiales necesitas una cuenta de Minecraft comprada.
-El launcher no incluye ni distribuye archivos del juego: se descargan desde los servidores oficiales de Mojang.
+Minecraft es una marca de Mojang AB.
 
 ## Soporte
 
