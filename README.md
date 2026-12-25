@@ -6,7 +6,7 @@
 
 <p align="center">
   Launcher de Minecraft gratis y optimizado para PC de bajos recursos (i3 · 4 GB de RAM).<br>
-  Incluye el motor nativo <b>MayeliX 0.1</b> hecho en <b>Rust</b> · Modo <b>Offline / Cracked (No-Premium)</b>.
+  Incluye <b>MayeliX 0.1</b> (Minecraft 26.3) y <b>AndreyX 1.8.9</b> (PvP), hechos en <b>Rust</b> · Modo <b>Offline / Cracked (No-Premium)</b>.
 </p>
 
 <p align="center">
@@ -21,7 +21,32 @@
   <a href="https://www.tiktok.com/@jayxel.launcher">TikTok</a>
 </p>
 
----
+<p align="center">
+  <img src="capturas/inicio.jpg" alt="Pantalla de inicio de Jayxel Launcher 1.4.0" width="820">
+</p>
+
+## Ya disponible: versión 1.4.0
+
+- **AndreyX abre con OpenGL**: arreglado el cierre con el modo gráfico OpenGL.
+- **Actualizaciones arregladas**: MayeliX y AndreyX se actualizan solos.
+
+También incluye lo de la 1.3.0:
+
+- **Skins en 3D**: galería nueva y editor con botones más claros.
+- **Mods en MayeliX**: busca e instala desde el launcher o desde el juego (15 mods probados).
+- **AndreyX 1.8.9**: sin capa forzada, sin desenfoque en los menús y con las texturas arregladas.
+- **Diseño nuevo**: animación de entrada, esquinas redondeadas y barra lateral renovada.
+- **Aviso de actualización corregido**: solo aparece si tu versión es anterior.
+
+Lista completa en [CHANGELOG.md](CHANGELOG.md).
+
+| Versiones | Nueva instancia |
+|---|---|
+| ![Versiones](capturas/versiones.jpg) | ![Nueva instancia](capturas/nueva-instancia.jpg) |
+| **Skins en 3D** | **Mods de MayeliX** |
+| ![Skins](capturas/skins.jpg) | ![Mods](capturas/mods-mayelix.jpg) |
+| **MayeliX 0.1** | **AndreyX 1.8.9** |
+| ![MayeliX](capturas/mayelix.jpg) | ![AndreyX](capturas/andreyx.jpg) |
 
 > **Aviso: este repositorio NO contiene el código fuente de Jayxel Launcher.**
 > Jayxel Launcher es software **gratuito y cerrado** (no es open source). Aquí solo se publican
@@ -66,7 +91,18 @@ No hace falta instalar Java ni .NET en la versión Portable/All-in-One: el launc
 - **Mods y modpacks** con sus dependencias incluidas desde Modrinth.
 - **Skins 3D** con editor integrado.
 - **Instancias separadas** y **elección de disco** donde guardar el juego.
-- **MayeliX 0.1:** motor nativo hecho en **Rust** para Minecraft 26.3, de arranque rápido y bajo consumo.
+- **MayeliX 0.1:** motor nativo hecho en **Rust** para Minecraft 26.3, con mods propios.
+- **AndreyX 1.8.9:** cliente PvP nativo hecho en **Rust**, con más de 61 mods integrados.
+
+### Tiempos medidos
+
+| | Tarda en abrir | Memoria reservada |
+|---|---|---|
+| Launcher | 1,9 s | 324 MB |
+| AndreyX 1.8.9 | 1,1 s | 1505 MB dentro de un mundo |
+| MayeliX 0.1 | 4,7 s | 1129 MB dentro de un mundo |
+
+Medido en un i7-10700 con GTX 1660 SUPER y 32 GB de RAM, hasta la primera imagen. La primera vez tarda más, y en otros PC las cifras cambian.
 
 Explicación general de cómo funciona por dentro: [COMO-FUNCIONA.md](COMO-FUNCIONA.md).
 
@@ -78,8 +114,11 @@ LICENSE.md              Licencia de uso de Jayxel Launcher (software cerrado, gr
 COMO-FUNCIONA.md        Cómo funciona por dentro (explicación general, sin código real)
 AVISOS-DE-TERCEROS.md   Componentes de terceros y sus licencias obligatorias
 LICENSE-LGPL-3.0.txt    Texto completo de la LGPL-3.0 (aplica solo al motor MayeliX)
+LICENSE-GPL-3.0.txt     Texto completo de la GPL-3.0 (aplica solo a AndreyX)
 CHANGELOG.md            Cambios de cada versión
+RELEASE-v1.4.0.md       Texto del release 1.4.0
 PUBLICAR-RELEASE.md     Guía interna para publicar una versión nueva
+capturas/               Imágenes de esta página
 logo.png                Logo
 ```
 
@@ -90,6 +129,7 @@ Las descargas están en la sección **Releases** (no dentro de los archivos del 
 - **Jayxel Launcher** (el programa del launcher): © 2026 Jayxel Launcher. Todos los derechos reservados.
   Gratis para uso personal. No se permite modificarlo, copiarlo para redistribuirlo ni venderlo. Ver [LICENSE.md](LICENSE.md).
 - **MayeliX 0.1** (motor nativo hecho en **Rust**, incluido por separado): bajo **LGPL-3.0**.
+- **AndreyX 1.8.9** (cliente PvP hecho en **Rust**, incluido por separado): bajo **GPL-3.0**.
   Los avisos y atribuciones requeridos por las licencias de terceros están en [AVISOS-DE-TERCEROS.md](AVISOS-DE-TERCEROS.md).
 
 ## Aviso legal

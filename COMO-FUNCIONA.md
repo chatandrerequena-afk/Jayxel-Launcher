@@ -55,13 +55,19 @@ si modo_patata -> quitar animaciones, fondo, sombras y scroll suave
 
 **MayeliX 0.1** es un motor nativo **hecho en Rust** para Minecraft 26.3. Se ejecuta como un programa independiente (`mayelix.exe`), con arranque rápido y bajo consumo de RAM. La primera vez prepara los recursos con `mayelix-prepare.exe` y JDK 25; después solo comprueba y juega.
 
-## 5. Verificador de mods y diagnóstico sin IA
+**Mods de MayeliX:** el launcher y el juego muestran solo mods probados con este motor. Los mods de Fabric o Forge no son compatibles.
+
+## 5. Jugar con AndreyX 1.8.9 (Rust)
+
+**AndreyX 1.8.9** es un cliente PvP nativo **hecho en Rust**. El launcher lo descarga cuando lo pides y lo abre como un programa independiente (`andreyx.exe`). Usa los archivos de Minecraft 1.8.9 que ya tiene el launcher.
+
+## 6. Verificador de mods y diagnóstico sin IA
 
 - **ModChecker:** inspecciona cada `.jar` (corruptos, loader, versión de Minecraft, Java mínimo, dependencias, duplicados y requisitos de RAM/GPU).
 - **ErrorDoctor:** lee `latest.log`, `crash-reports`, `hs_err_pid*.log` y códigos de salida sin IA para dar causa exacta, solución y reparación de 1 clic.
 - **Botón Logs:** acceso directo al lado de **Consola** para abrir y analizar registros al instante.
 
-## 6. Tus datos
+## 7. Tus datos
 
 - Todo (instancias, mundos, skins, ajustes) se guarda **en tu PC**, en el disco que elijas.
 - El launcher no tiene anuncios ni recoge datos personales.

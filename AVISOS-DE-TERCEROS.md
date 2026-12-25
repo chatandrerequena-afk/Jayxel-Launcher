@@ -18,6 +18,19 @@ creado por Ludovic Marie, el Horizon Team y sus colaboradores.
 - Las dependencias de Horizon/MayeliX conservan sus licencias, listadas en `THIRD_PARTY_NOTICES.md`
   dentro del código fuente de MayeliX.
 
+## AndreyX 1.8.9 (cliente PvP) — GPL-3.0
+
+AndreyX 1.8.9 es una **versión modificada de Mako Client** (https://github.com/makoclient/makoclient),
+de sus autores y colaboradores. Desarrollo de esta versión modificada: Jayxel (@jayxel.launcher).
+
+- Licencia: **GNU General Public License v3.0**. Texto completo: [LICENSE-GPL-3.0.txt](LICENSE-GPL-3.0.txt).
+- AndreyX se ejecuta como un **programa separado** (`andreyx.exe`) que el launcher abre; no forma parte del código del launcher.
+- **Código fuente de AndreyX:** cada versión publicada en *Releases* incluye `AndreyX-<versión>-codigo-fuente.zip`
+  con el código correspondiente a ese binario. Si falta, pídelo por Instagram o TikTok **@jayxel.launcher** y se te
+  entregará sin costo, durante al menos 3 años desde la publicación de esa versión.
+- Los cambios hechos están en `ANDREYX_NOTICE.md` y las licencias de sus dependencias en `THIRD_PARTY_NOTICES.md`,
+  dentro de `AndreyX_Win64.zip` y del código fuente.
+
 ## CmlLib.Core, CmlLib.Core.Auth.Microsoft, CmlLib.Core.Installer.Forge — MIT
 
 Bibliotecas para descargar e iniciar Minecraft. © AlphaBs y colaboradores. https://github.com/CmlLib
